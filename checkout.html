@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - VoltFold Electric Scooter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        
+        /* Force white text in all input fields */
+        input[type="text"],
+        input[type="email"], 
+        input[type="tel"],
+        textarea {
+            color: white !important;
+            -webkit-text-fill-color: white !important;
+            background-color: #0B0F14 !important;
+        }
+        
+        /* Override browser autofill styles */
+        input:-webkit-autofill,
+        input:-webkit-autofill:hover,
+        input:-webkit-autofill:focus,
+        input:-webkit-autofill:active,
+        textarea:-webkit-autofill,
+        textarea:-webkit-autofill:hover,
+        textarea:-webkit-autofill:focus,
+        textarea:-webkit-autofill:active {
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: white !important;
+            background-color: #0B0F14 !important;
+            transition: background-color 5000s ease-in-out 0s !important;
+        }
+        
+        /* Universal fix for all form elements */
+        form * {
+            color: white !important;
+        }
+        
+        form label {
+            color: #E5E7EB !important;
+        }
+        
+        form input,
+        form textarea {
+            color: white !important;
+            -webkit-text-fill-color: white !important;
+            background-color: #0B0F14 !important;
+        }
+        
+        /* Most aggressive fix - force all input content to be white */
+        input:valid,
+        input:invalid,
+        input:required,
+        input:optional,
+        input:enabled,
+        input:disabled,
+        input:focus,
+        input:hover,
+        input:active,
+        input:visited,
+        input:checked,
+        input:default,
+        input:read-only,
+        input:read-write {
+            color: white !important;
+            -webkit-text-fill-color: white !important;
+        }
+        
+        textarea:valid,
+        textarea:invalid,
+        textarea:focus,
+        textarea:hover,
+        textarea:active {
+            color: white !important;
+            -webkit-text-fill-color: white !important;
+        }
+        
+        .spinner {
+            border: 3px solid rgba(34, 211, 238, 0.1);
+            border-radius: 50%;
+            border-top: 3px solid #22D3EE;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-[#0B0F14] text-[#E5E7EB]" x-data="checkoutApp()">
+    <!-- Header -->
+    <header class="bg-[#0F172A] border-b border-[#1F2937]">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-[#22D3EE] rounded-lg flex items-center justify-center">
+                        <i data-lucide="zap" class="w-5 h-5 text-black"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-[#22D3EE]">VoltFold</div>
+                </div>
+                <a href="index.html" class="text-gray-400 hover:text-[#22D3EE] transition-colors flex items-center">
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>
+                    Back to Store
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Product Section -->
+            <div class="space-y-6">
+                <div class="bg-[#0F172A] rounded-lg p-6">
+                    <h2 class="text-2xl font-bold mb-4">Your Order</h2>
+                    
+                    <!-- Product Image -->
+                    <div class="bg-gradient-to-br from-[#1F2937] to-[#0F172A] rounded-lg p-8 mb-6">
+                        <img 
+                            src="https://i.imgur.com/79aa9tp.png" 
+                            alt="VoltFold Electric Scooter" 
+                            class="w-full h-64 object-contain rounded-lg"
+                        />
+                    </div>
+                    
+                    <!-- Product Details -->
+                    <div class="space-y-4">
+                        <div>
+                            <h3 class="text-xl font-semibold text-[#22D3EE]">VoltFold Electric Scooter</h3>
+                            <p class="text-gray-400 mt-2">Compact 250W city ride that folds in seconds. Built for daily commutes and tight spaces.</p>
+                        </div>
+                        
+                        <!-- Key Features -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="battery" class="w-4 h-4 text-[#22D3EE]"></i>
+                                <span class="text-sm">60 km Range</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="gauge" class="w-4 h-4 text-[#22D3EE]"></i>
+                                <span class="text-sm">25 km/h Speed</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="clock" class="w-4 h-4 text-[#22D3EE]"></i>
+                                <span class="text-sm">4-6h Charge</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <i data-lucide="user" class="w-4 h-4 text-[#22D3EE]"></i>
+                                <span class="text-sm">120 kg Weight</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Summary -->
+                        <div class="border-t border-[#1F2937] pt-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <span>Product Price</span>
+                                <span>$799.00</span>
+                            </div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span>Shipping</span>
+                                <span class="text-green-400">FREE</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xl font-bold text-[#22D3EE]">
+                                <span>Total</span>
+                                <span>$799.00</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Trust Badges -->
+                        <div class="flex flex-wrap gap-2">
+                            <div class="bg-[#1F2937] text-[#E5E7EB] px-3 py-1 rounded-full flex items-center text-sm">
+                                <i data-lucide="shield" class="w-3 h-3 mr-1"></i>
+                                PayPal Protected
+                            </div>
+                            <div class="bg-[#1F2937] text-[#E5E7EB] px-3 py-1 rounded-full flex items-center text-sm">
+                                <i data-lucide="truck" class="w-3 h-3 mr-1"></i>
+                                Tracked Shipping
+                            </div>
+                            <div class="bg-[#1F2937] text-[#E5E7EB] px-3 py-1 rounded-full flex items-center text-sm">
+                                <i data-lucide="rotate-ccw" class="w-3 h-3 mr-1"></i>
+                                12-Month Warranty
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checkout Form Section -->
+            <div class="space-y-6">
+                <div class="bg-[#0F172A] rounded-lg p-6">
+                    <!-- Progress Steps -->
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-[#22D3EE] text-black rounded-full flex items-center justify-center text-sm font-bold">1</div>
+                            <span class="ml-2 text-sm">Information</span>
+                        </div>
+                        <div class="flex-1 h-1 bg-[#1F2937] mx-4"></div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-[#1F2937] text-gray-400 rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                            <span class="ml-2 text-sm text-gray-400">Payment</span>
+                        </div>
+                    </div>
+
+                    <!-- Customer Information Form -->
+                    <div x-show="!showPayment">
+                        <h3 class="text-xl font-semibold mb-4">Customer Information</h3>
+                        <form @submit.prevent="submitOrder" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1 text-white" style="color: #E5E7EB !important;">Full Name *</label>
+                                <input type="text" x-model="formData.name" required 
+                                       class="w-full px-3 py-2 bg-[#0B0F14] border border-[#1F2937] rounded-lg focus:border-[#22D3EE] focus:outline-none text-white placeholder-gray-400" style="color: white !important; -webkit-text-fill-color: white !important; caret-color: white !important;">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-1 text-white" style="color: #E5E7EB !important;">Email *</label>
+                                <input type="email" x-model="formData.email" required 
+                                       class="w-full px-3 py-2 bg-[#0B0F14] border border-[#1F2937] rounded-lg focus:border-[#22D3EE] focus:outline-none text-white placeholder-gray-400" style="color: white !important; -webkit-text-fill-color: white !important; caret-color: white !important;">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-1 text-white" style="color: #E5E7EB !important;">Phone/WhatsApp *</label>
+                                <input type="tel" x-model="formData.phone" required 
+                                       class="w-full px-3 py-2 bg-[#0B0F14] border border-[#1F2937] rounded-lg focus:border-[#22D3EE] focus:outline-none text-white placeholder-gray-400" style="color: white !important; -webkit-text-fill-color: white !important; caret-color: white !important;">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-1 text-white" style="color: #E5E7EB !important;">Country *</label>
+                                <input type="text" x-model="formData.country" required 
+                                       class="w-full px-3 py-2 bg-[#0B0F14] border border-[#1F2937] rounded-lg focus:border-[#22D3EE] focus:outline-none text-white placeholder-gray-400" style="color: white !important; -webkit-text-fill-color: white !important; caret-color: white !important;">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-1 text-white" style="color: #E5E7EB !important;">City *</label>
+                                <input type="text" x-model="formData.city" required 
+                                       class="w-full px-3 py-2 bg-[#0B0F14] border border-[#1F2937] rounded-lg focus:border-[#22D3EE] focus:outline-none text-white placeholder-gray-400" style="color: white !important; -webkit-text-fill-color: white !important; caret-color: white !important;">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-1 text-white" style="color: #E5E7EB !important;">Address Line *</label>
+                                <input type="text" x-model="formData.address" required 
+                                       class="w-full px-3 py-2 bg-[#0B0F14] border border-[#1F2937] rounded-lg focus:border-[#22D3EE] focus:outline-none text-white placeholder-gray-400" style="color: white !important; -webkit-text-fill-color: white !important; caret-color: white !important;">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-1 text-white" style="color: #E5E7EB !important;">Postal Code *</label>
+                                <input type="text" x-model="formData.postalCode" required 
+                                       class="w-full px-3 py-2 bg-[#0B0F14] border border-[#1F2937] rounded-lg focus:border-[#22D3EE] focus:outline-none text-white placeholder-gray-400" style="color: white !important; -webkit-text-fill-color: white !important; caret-color: white !important;">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-1 text-white" style="color: #E5E7EB !important;">Notes (Optional)</label>
+                                <textarea x-model="formData.notes" rows="3" 
+                                          class="w-full px-3 py-2 bg-[#0B0F14] border border-[#1F2937] rounded-lg focus:border-[#22D3EE] focus:outline-none text-white placeholder-gray-400" style="color: white !important; -webkit-text-fill-color: white !important; caret-color: white !important;"></textarea>
+                            </div>
+                            
+                            <div class="flex items-start space-x-2">
+                                <input type="checkbox" x-model="formData.consent" required 
+                                       class="mt-1 accent-[#22D3EE]">
+                                <label class="text-sm text-gray-300">
+                                    I agree to the Terms & Privacy and consent to be contacted about my order.
+                                </label>
+                            </div>
+
+                            <button type="submit" 
+                                    :disabled="!isFormValid() || isSubmitting"
+                                    class="w-full bg-[#22D3EE] text-black hover:bg-[#1AB8CC] font-semibold py-3 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center">
+                                <template x-if="isSubmitting">
+                                    <div class="spinner mr-2"></div>
+                                </template>
+                                <span x-text="isSubmitting ? 'Processing...' : 'Continue to Payment'"></span>
+                            </button>
+                        </form>
+                    </div>
+
+                <!-- Trust Signals -->
+                <div class="bg-[#0F172A] rounded-lg p-6">
+                    <h3 class="text-lg font-semibold mb-4">Why Shop With Us?</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-[#22D3EE] mt-0.5"></i>
+                            <div>
+                                <p class="font-medium">PayPal Protection</p>
+                                <p class="text-sm text-gray-400">Your purchase is protected by PayPal's buyer protection</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="truck" class="w-5 h-5 text-[#22D3EE] mt-0.5"></i>
+                            <div>
+                                <p class="font-medium">Tracked Shipping</p>
+                                <p class="text-sm text-gray-400">Track your order every step of the way</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="rotate-ccw" class="w-5 h-5 text-[#22D3EE] mt-0.5"></i>
+                            <div>
+                                <p class="font-medium">30-Day Returns</p>
+                                <p class="text-sm text-gray-400">Not satisfied? Return within 30 days for a full refund</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Thank You Modal -->
+    <div x-show="showThankYou" x-cloak class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-[#0F172A] rounded-lg max-w-md w-full p-6 text-center">
+            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check" class="w-8 h-8 text-white"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-green-400 mb-2">Order Confirmed!</h2>
+            <p class="text-gray-300 mb-4">Thank you for your order. We've sent a confirmation email to <span x-text="formData.email"></span></p>
+            <p class="text-sm text-gray-400 mb-6">Order ID: <span x-text="currentOrderId"></span></p>
+            <a href="index.html" class="inline-block bg-[#22D3EE] text-black hover:bg-[#1AB8CC] font-semibold px-6 py-3 rounded-lg transition-colors">
+                Back to Store
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function checkoutApp() {
+            return {
+                showThankYou: false,
+                isSubmitting: false,
+                currentOrderId: '',
+                formData: {
+                    name: '',
+                    email: '',
+                    phone: '',
+                    country: '',
+                    city: '',
+                    address: '',
+                    postalCode: '',
+                    notes: '',
+                    consent: false
+                },
+
+                init() {
+                    // Initialize Lucide icons
+                    this.$nextTick(() => {
+                        lucide.createIcons();
+                    });
+                },
+
+                isFormValid() {
+                    return this.formData.name && 
+                           this.formData.email && 
+                           this.formData.phone && 
+                           this.formData.country && 
+                           this.formData.city && 
+                           this.formData.address && 
+                           this.formData.postalCode && 
+                           this.formData.consent;
+                },
+
+                generateOrderId() {
+                    const now = new Date();
+                    const date = now.toISOString().slice(0, 10).replace(/-/g, '');
+                    const time = now.toTimeString().slice(0, 5).replace(/:/g, '');
+                    const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+                    return `VF-${date}-${time}-${random}`;
+                },
+
+                async submitOrder() {
+                    if (!this.isFormValid()) {
+                        alert('Please fill in all required fields');
+                        return;
+                    }
+
+                    this.isSubmitting = true;
+                    this.currentOrderId = this.generateOrderId();
+                    
+                    try {
+                        // Simulate processing
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+                        
+                        // Save customer data to localStorage for payment page
+                        localStorage.setItem('customerData', JSON.stringify(this.formData));
+                        
+                        // Redirect to payment page
+                        window.location.href = 'payment.html';
+                        
+                    } catch (error) {
+                        console.error('Order submission error:', error);
+                        alert('Failed to process order. Please check your connection and try again.');
+                    } finally {
+                        this.isSubmitting = false;
+                    }
+                },
+
+                sendEmailNotification() {
+                    console.log('Order notification sent to pinkyfati1@gmail.com');
+                }
+            }
+        }
+    </script>
+</body>
+</html>

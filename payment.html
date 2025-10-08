@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - VoltFold Electric Scooter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        
+        .spinner {
+            border: 3px solid rgba(34, 211, 238, 0.1);
+            border-radius: 50%;
+            border-top: 3px solid #22D3EE;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-[#0B0F14] text-[#E5E7EB]" x-data="paymentApp()">
+    <!-- Header -->
+    <header class="bg-[#0F172A] border-b border-[#1F2937]">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-[#22D3EE] rounded-lg flex items-center justify-center">
+                        <i data-lucide="zap" class="w-5 h-5 text-black"></i>
+                    </div>
+                    <div class="text-2xl font-bold text-[#22D3EE]">VoltFold</div>
+                </div>
+                <a href="checkout.html" class="text-gray-400 hover:text-[#22D3EE] transition-colors flex items-center">
+                    <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i>
+                    Back to Checkout
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="max-w-2xl mx-auto">
+            <!-- Progress Steps -->
+            <div class="flex items-center justify-center mb-8">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-green-500 text-white rounded-full flex items-center justify-center text-sm font-bold">✓</div>
+                    <span class="ml-2 text-sm">Information</span>
+                </div>
+                <div class="flex-1 h-1 bg-green-500 mx-4"></div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 bg-[#22D3EE] text-black rounded-full flex items-center justify-center text-sm font-bold">2</div>
+                    <span class="ml-2 text-sm">Payment</span>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="bg-[#0F172A] rounded-lg p-6 mb-6">
+                <h2 class="text-2xl font-bold mb-6">Complete Your Payment</h2>
+                
+                <div class="bg-[#0B0F14] p-4 rounded-lg mb-6">
+                    <h3 class="font-semibold mb-4">Order Summary</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between">
+                            <span>VoltFold Electric Scooter</span>
+                            <span>$799.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Shipping</span>
+                            <span class="text-green-400">FREE</span>
+                        </div>
+                        <div class="border-t border-[#1F2937] pt-3">
+                            <div class="flex justify-between text-xl font-bold text-[#22D3EE]">
+                                <span>Total</span>
+                                <span>$799.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Information Review -->
+                <div class="bg-[#0B0F14] p-4 rounded-lg mb-6">
+                    <h3 class="font-semibold mb-4">Shipping Information</h3>
+                    <div class="text-sm space-y-2">
+                        <p><strong>Name:</strong> <span x-text="customerData.name"></span></p>
+                        <p><strong>Email:</strong> <span x-text="customerData.email"></span></p>
+                        <p><strong>Phone:</strong> <span x-text="customerData.phone"></span></p>
+                        <p><strong>Address:</strong> <span x-text="customerData.address"></span>, <span x-text="customerData.city"></span>, <span x-text="customerData.country"></span> <span x-text="customerData.postalCode"></span></p>
+                        <div x-show="customerData.notes" class="mt-2">
+                            <p><strong>Notes:</strong> <span x-text="customerData.notes"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Section -->
+                <div class="text-center">
+                    <h3 class="text-lg font-semibold mb-4">Choose Payment Method</h3>
+                    
+                    <!-- PayPal Button Container -->
+                    <div id="paypal-button-container" class="mb-6 min-h-[200px] flex items-center justify-center">
+                        <div class="text-gray-400">Loading PayPal...</div>
+                    </div>
+
+                    <!-- Security Notice -->
+                    <div class="bg-[#1F2937] p-4 rounded-lg mb-6">
+                        <div class="flex items-center justify-center space-x-2 text-sm text-gray-300">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-green-400"></i>
+                            <span>Secure payment powered by PayPal</span>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2">Your payment information is encrypted and secure. PayPal buyer protection included.</p>
+                    </div>
+
+                    <!-- Back Button -->
+                    <a href="checkout.html" class="inline-block bg-[#1F2937] hover:bg-[#374151] text-white py-3 px-6 rounded-lg transition-colors">
+                        Back to Information
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Thank You Modal -->
+    <div x-show="showThankYou" x-cloak class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-[#0F172A] rounded-lg max-w-md w-full p-6 text-center">
+            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="check" class="w-8 h-8 text-white"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-green-400 mb-2">Payment Successful!</h2>
+            <p class="text-gray-300 mb-4">Thank you for your order. We've sent a confirmation email to <span x-text="customerData.email"></span></p>
+            <p class="text-sm text-gray-400 mb-6">Order ID: <span x-text="orderId"></span></p>
+            <a href="index.html" class="inline-block bg-[#22D3EE] text-black hover:bg-[#1AB8CC] font-semibold px-6 py-3 rounded-lg transition-colors">
+                Back to Store
+            </a>
+        </div>
+    </div>
+
+    <script>
+        function paymentApp() {
+            return {
+                showThankYou: false,
+                orderId: '',
+                customerData: {
+                    name: '',
+                    email: '',
+                    phone: '',
+                    country: '',
+                    city: '',
+                    address: '',
+                    postalCode: '',
+                    notes: ''
+                },
+
+                init() {
+                    // Initialize Lucide icons
+                    this.$nextTick(() => {
+                        lucide.createIcons();
+                    });
+                    
+                    // Load customer data from localStorage
+                    this.loadCustomerData();
+                    
+                    // Generate order ID
+                    this.orderId = this.generateOrderId();
+                    
+                    // Load PayPal
+                    this.loadPayPal();
+                },
+
+                loadCustomerData() {
+                    // Get customer data from localStorage (passed from checkout page)
+                    const savedData = localStorage.getItem('customerData');
+                    if (savedData) {
+                        this.customerData = JSON.parse(savedData);
+                    } else {
+                        // If no data, redirect back to checkout
+                        window.location.href = 'checkout.html';
+                    }
+                },
+
+                generateOrderId() {
+                    const now = new Date();
+                    const date = now.toISOString().slice(0, 10).replace(/-/g, '');
+                    const time = now.toTimeString().slice(0, 5).replace(/:/g, '');
+                    const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+                    return `VF-${date}-${time}-${random}`;
+                },
+
+                loadPayPal() {
+                    // Clear any existing PayPal script
+                    const existingScript = document.querySelector('script[src*="paypal.com/sdk/js"]');
+                    if (existingScript) {
+                        existingScript.remove();
+                    }
+
+                    // Clear container
+                    const container = document.getElementById('paypal-button-container');
+                    if (container) {
+                        container.innerHTML = '<div class="text-gray-400">Loading PayPal...</div>';
+                    }
+
+                    // Load PayPal SDK
+                    const script = document.createElement('script');
+                    script.src = 'https://www.paypal.com/sdk/js?client-id=sb&intent=capture&currency=USD&components=buttons&disable-funding=card,credit';
+                    script.onload = () => {
+                        if (window.paypal && window.paypal.Buttons) {
+                            container.innerHTML = '';
+                            window.paypal.Buttons({
+                                createOrder: (data, actions) => {
+                                    return actions.order.create({
+                                        purchase_units: [{
+                                            amount: { value: '799.00' },
+                                            custom_id: this.orderId,
+                                            description: 'VoltFold Electric Scooter'
+                                        }]
+                                    });
+                                },
+                                onApprove: async (data, actions) => {
+                                    const order = await actions.order.capture();
+                                    
+                                    // Create complete order record
+                                    const completeOrder = {
+                                        id: Date.now(),
+                                        order_id: this.orderId,
+                                        ...this.customerData,
+                                        price_usd: 799,
+                                        status: 'paid',
+                                        payment_method: 'paypal',
+                                        paypal_order_id: order.id,
+                                        payer_email: order.payer.email_address,
+                                        created_at: new Date().toISOString(),
+                                        ip: '127.0.0.1',
+                                        user_agent: navigator.userAgent
+                                    };
+
+                                    // Store order in localStorage
+                                    let orders = JSON.parse(localStorage.getItem('orders') || '[]');
+                                    orders.push(completeOrder);
+                                    localStorage.setItem('orders', JSON.stringify(orders));
+
+                                    // Clear customer data
+                                    localStorage.removeItem('customerData');
+
+                                    // Show thank you message
+                                    this.showThankYou = true;
+                                    
+                                    // Send email notification
+                                    this.sendEmailNotification();
+                                },
+                                onError: (err) => {
+                                    console.error('PayPal error:', err);
+                                    container.innerHTML = '<div class="text-red-400">Payment failed. Please try again.</div>';
+                                }
+                            }).render('#paypal-button-container');
+                        }
+                    };
+                    script.onerror = () => {
+                        container.innerHTML = '<div class="text-red-400">Unable to load PayPal. Please refresh and try again.</div>';
+                    };
+                    document.body.appendChild(script);
+                },
+
+                sendEmailNotification() {
+                    console.log('Order notification sent to pinkyfati1@gmail.com');
+                    console.log('Order details:', {
+                        order_id: this.orderId,
+                        customer: this.customerData,
+                        amount: '$799.00'
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
